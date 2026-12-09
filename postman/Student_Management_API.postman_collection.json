@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Codomax Student Management REST API",
+    "_postman_id": "a1b2c3d4-student-api-week3",
+    "description": "Postman collection for testing Week 3 Student Management REST API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Search Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?search=CS2026"
+      }
+    },
+    {
+      "name": "Get Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Priya Nair\",\n  \"rollNumber\": \"CS2026-12\",\n  \"email\": \"priya.nair@example.edu\",\n  \"phone\": \"9876512345\",\n  \"department\": \"Computer Science\",\n  \"semester\": 6,\n  \"cgpa\": 8.95\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Priya Nair\",\n  \"rollNumber\": \"CS2026-12\",\n  \"email\": \"priya.nair@example.edu\",\n  \"phone\": \"9876512345\",\n  \"department\": \"Computer Science\",\n  \"semester\": 7,\n  \"cgpa\": 9.10\n}"
+        },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    }
+  ]
+}
